@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+  <h1><%= category.name %></h1>
+  <p><%= category.description %></p>
+
+  <a href="/phones/create/new">➕ Add Phone</a>
+  <a href="/categories/<%= category.id %>/update">✏️ Edit Category</a>
+  <a href="/categories">⬅ Back</a>
+
+  <form action="/categories/<%= category.id %>/delete" method="POST">
+    <button type="submit">🗑 Delete Category</button>
+  </form>
+
+  <h2>Phones</h2>
+
+  <% if (phones.length === 0) { %>
+    <p>No phones in this category.</p>
+  <% } else { %>
+    <ul>
+      <% phones.forEach(phone => { %>
+        <li>
+          <a href="/phones/<%= phone.id %>">
+            <%= phone.name %> - <%= phone.price %>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</body>
+</html>

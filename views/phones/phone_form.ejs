@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+  <h1><%= title %></h1>
+
+  <form method="POST">
+    <label>
+      Name:
+      <input
+        type="text"
+        name="name"
+        value="<%= phone ? phone.name : '' %>"
+        required
+      />
+    </label>
+    <br><br>
+
+    <label>
+      Price:
+      <input
+        type="number"
+        name="price"
+        step="0.01"
+        value="<%= phone ? phone.price : '' %>"
+        required
+      />
+    </label>
+    <br><br>
+
+    <label>
+      Description:
+      <textarea name="description"><%= phone ? phone.description : '' %></textarea>
+    </label>
+    <br><br>
+
+    <label>
+      Category:
+      <select name="category_id" required>
+        <% categories.forEach(category => { %>
+          <option
+            value="<%= category.id %>"
+            <%= phone && phone.category_id === category.id ? 'selected' : '' %>>
+            <%= category.name %>
+          </option>
+        <% }) %>
+      </select>
+    </label>
+    <br><br>
+
+    <button type="submit">Save</button>
+  </form>
+
+  <a href="/categories">Cancel</a>
+</body>
+</html>

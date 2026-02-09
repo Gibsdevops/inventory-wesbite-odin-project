@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+
+  <form method="POST">
+    <label>
+      Name:
+      <input
+        type="text"
+        name="name"
+        value="<%= category ? category.name : '' %>"
+        required
+      />
+    </label>
+    <br><br>
+
+    <label>
+      Description:
+      <textarea name="description"><%= category ? category.description : '' %></textarea>
+    </label>
+    <br><br>
+
+    <button type="submit">Save</button>
+  </form>
+
+  <a href="/categories">Cancel</a>
+</body>
+</html>
